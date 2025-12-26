@@ -1,0 +1,315 @@
+/* Translation Button - Multi-Language Enhanced */
+
+.translateContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.translateButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #2e8555 0%, #29784c 100%);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 4px 12px rgba(46, 133, 85, 0.3);
+}
+
+.translateButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.translateButton:hover::before {
+  left: 100%;
+}
+
+.translateButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #33925d 0%, #29784c 100%);
+  border-color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 133, 85, 0.4);
+}
+
+.translateButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.flag {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.langName {
+  font-weight: 600;
+}
+
+.chevron {
+  transition: transform 0.3s ease;
+}
+
+.chevronUp {
+  transform: rotate(180deg);
+}
+
+/* Language Menu Dropdown */
+.languageMenu {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 200px;
+  background: rgba(30, 50, 40, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(46, 133, 85, 0.4);
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+              0 0 40px rgba(46, 133, 85, 0.2);
+  z-index: 1000;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.languageOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #E0E7FF;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  text-align: left;
+}
+
+.languageOption:hover:not(:disabled) {
+  background: rgba(46, 133, 85, 0.2);
+  color: #3cad6e;
+  transform: translateX(4px);
+}
+
+.languageOption:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activeLanguage {
+  background: rgba(46, 133, 85, 0.25);
+  color: #3cad6e;
+  font-weight: 600;
+}
+
+.activeLanguage::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 70%;
+  background: linear-gradient(180deg, #3cad6e, #33925d);
+  border-radius: 0 2px 2px 0;
+}
+
+.optionFlag {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.optionName {
+  flex: 1;
+  font-weight: 500;
+}
+
+.checkmark {
+  color: #00FF88;
+  flex-shrink: 0;
+}
+
+/* Loading Overlay */
+.loadingOverlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10000;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8),
+              0 0 80px rgba(0, 217, 255, 0.3);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.loadingOverlay span {
+  color: #00D9FF;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(0, 217, 255, 0.1);
+  border-top-color: #00D9FF;
+  border-right-color: #B24BF3;
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hint Text */
+.hint {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background: rgba(255, 107, 53, 0.9);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  z-index: 999;
+  animation: slideDown 0.3s ease-out;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+/* RTL Support for Urdu/Arabic */
+[dir="rtl"] .languageMenu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .languageOption {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .activeLanguage::before {
+  left: auto;
+  right: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .translateButton {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .flag {
+    font-size: 1rem;
+  }
+
+  .langName {
+    display: none; /* Hide text on mobile, show only flag */
+  }
+
+  .languageMenu {
+    min-width: 180px;
+  }
+
+  .languageOption {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .optionFlag {
+    font-size: 1.3rem;
+  }
+
+  .loadingOverlay {
+    padding: 1.5rem 2rem;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Dark Mode Adjustments */
+html[data-theme='dark'] .translateButton {
+  background: rgba(0, 217, 255, 0.08);
+}
+
+html[data-theme='dark'] .languageMenu {
+  background: rgba(10, 14, 39, 0.98);
+}
+
+html[data-theme='light'] .translateButton {
+  background: rgba(0, 217, 255, 0.15);
+  color: #0099CC;
+  border-color: rgba(0, 153, 204, 0.4);
+}
+
+html[data-theme='light'] .languageMenu {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(0, 153, 204, 0.3);
+}
+
+html[data-theme='light'] .languageOption {
+  color: #1A1F3A;
+}
+
+html[data-theme='light'] .activeLanguage {
+  background: rgba(0, 153, 204, 0.1);
+  color: #0099CC;
+}
